@@ -6,6 +6,9 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import java.util.Locale;
+import android.net.Uri;
+import android.widget.Button;
+import android.widget.Toast;
 
 public class DetailActivity extends AppCompatActivity {
 
@@ -17,7 +20,7 @@ public class DetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
 
-        // Recuperation des informations de MainActivity
+        // nekhdo fel infoet men MainActivity
         Intent in = getIntent();
 
         nom = in.getStringExtra(Cles.NOM);
@@ -32,7 +35,7 @@ public class DetailActivity extends AppCompatActivity {
         int pos = in.getIntExtra(Cles.POSITION, 0);
         int total = in.getIntExtra(Cles.TOTAL, 0);
 
-        // Affichage des informations
+        // naffichiw
         ((ImageView) findViewById(R.id.imgDetail))
                 .setImageResource(in.getIntExtra(Cles.ICONE, R.drawable.ic_build));
 
@@ -55,5 +58,31 @@ public class DetailActivity extends AppCompatActivity {
 
         ((TextView) findViewById(R.id.tvDDispo))
                 .setTextColor(dispo ? 0xFF2E7D32 : 0xFFC62828);
+        // Appeler : n7ellou composeur mta3 telephone
+        ((Button) findViewById(R.id.btnAppeler)).setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_DIAL,
+                    Uri.parse("tel:" + tel));
+
+            lancerSecurise(i, "Aucune application d'appel disponible");
+        });
+
+// Localiser : n7ellou localisation mta3 expert
+        ((Button) findViewById(R.id.btnLocaliser)).setOnClickListener(v -> {
+            Uri geo = Uri.parse("geo:" + lat + "," + lng
+                    + "?q=" + lat + "," + lng
+                    + "(" + Uri.encode(nom) + ")");
+
+            lancerSecurise(new Intent(Intent.ACTION_VIEW, geo),
+                    "Aucune application de cartographie disponible");
+        });
     }
+    private void lancerSecurise(Intent intent, String messageErreur) {
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        } else {
+            Toast.makeText(this, messageErreur,
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
 }
