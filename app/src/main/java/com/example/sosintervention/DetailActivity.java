@@ -83,6 +83,24 @@ public class DetailActivity extends AppCompatActivity {
             Toast.makeText(this, messageErreur,
                     Toast.LENGTH_LONG).show();
         }
+        // Devis : n7ellou application mail b objet w message
+        ((Button) findViewById(R.id.btnDevis)).setOnClickListener(v -> {
+            Intent i = new Intent(Intent.ACTION_SENDTO,
+                    Uri.parse("mailto:" + email));
+
+            i.putExtra(Intent.EXTRA_SUBJECT,
+                    "Demande de devis - " + specialite);
+
+            i.putExtra(Intent.EXTRA_TEXT,
+                    "Bonjour " + nom + ",\n\n"
+                            + "Je souhaite obtenir un devis pour une intervention de "
+                            + specialite
+                            + ".\nMerci de me recontacter.\n\n"
+                            + "Cordialement,\n" + Cles.SIGNATURE);
+
+            lancerSecurise(i,
+                    "Aucune application de messagerie disponible");
+        });
     }
 
 }
