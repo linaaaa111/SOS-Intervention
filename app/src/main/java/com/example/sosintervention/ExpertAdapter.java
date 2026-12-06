@@ -16,9 +16,7 @@ import java.util.Locale;
 
 // el adapter yorbot el liste mta3 el experts bel ListView
 public class ExpertAdapter extends ArrayAdapter<Expert> {
-    // blasa mou2a9ta mta3 el user (Tunis), mba3d nbadlouh l Cles
-    private static final double USER_LAT = 36.8065;
-    private static final double USER_LNG = 10.1815;
+
 
     private final ArrayList<Expert> tous; // el liste el kemla
 
@@ -73,7 +71,7 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         specialite.setText(e.getSpecialite());
         tarif.setText(String.format(Locale.FRANCE, "%.0f DT/h", e.getTarifHoraire()));
         distance.setText(String.format(Locale.FRANCE, "à %.1f km",
-                distanceKm(USER_LAT, USER_LNG, e.getLatitude(), e.getLongitude())));
+                distanceKm(Cles.USER_LAT, Cles.USER_LNG, e.getLatitude(), e.getLongitude())));
         pastille.setBackgroundResource(
                 e.isEstDisponible() ? R.drawable.dot_green : R.drawable.dot_red);
 
