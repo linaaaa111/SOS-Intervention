@@ -16,7 +16,7 @@ public final class Cles {
     public static final String POSITION = "WYL_EXPERT_POSITION";
     public static final String TOTAL = "WYL_EXPERT_TOTAL";
 
-    public static final String SIGNATURE = "Equipe SOS Intervention";
+    public static final String SIGNATURE = "Boulaaress Wissal";
 
     public static final double USER_LAT = 36.8065;
     public static final double USER_LNG = 10.1815;
