@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        // Liaison avec les composants XML
         cbDispo = findViewById(R.id.cbDispo);
         etRecherche = findViewById(R.id.etRecherche);
         tvCompteur = findViewById(R.id.tvCompteur);
@@ -59,20 +60,23 @@ public class MainActivity extends AppCompatActivity {
 
                     Expert e = adapter.getItem(position);
 
+                    if (e == null) return;
+
                     Intent i = new Intent(
                             MainActivity.this, DetailActivity.class);
 
-                    i.putExtra("WYL_EXPERT_NOM", e.getNom());
-                    i.putExtra("WYL_EXPERT_SPECIALITE", e.getSpecialite());
-                    i.putExtra("WYL_EXPERT_TARIF", e.getTarifHoraire());
-                    i.putExtra("WYL_EXPERT_TEL", e.getTelephone());
-                    i.putExtra("WYL_EXPERT_EMAIL", e.getEmail());
-                    i.putExtra("WYL_EXPERT_LAT", e.getLatitude());
-                    i.putExtra("WYL_EXPERT_LNG", e.getLongitude());
-                    i.putExtra("WYL_EXPERT_DISPO", e.isEstDisponible());
-                    i.putExtra("WYL_EXPERT_ICONE", e.getIconeResId());
-                    i.putExtra("WYL_EXPERT_POSITION", position + 1);
-                    i.putExtra("WYL_EXPERT_TOTAL", adapter.getCount());
+                    // Envoi des donnees avec les constantes de Cles
+                    i.putExtra(Cles.NOM, e.getNom());
+                    i.putExtra(Cles.SPECIALITE, e.getSpecialite());
+                    i.putExtra(Cles.TARIF, e.getTarifHoraire());
+                    i.putExtra(Cles.TEL, e.getTelephone());
+                    i.putExtra(Cles.EMAIL, e.getEmail());
+                    i.putExtra(Cles.LAT, e.getLatitude());
+                    i.putExtra(Cles.LNG, e.getLongitude());
+                    i.putExtra(Cles.DISPO, e.isEstDisponible());
+                    i.putExtra(Cles.ICONE, e.getIconeResId());
+                    i.putExtra(Cles.POSITION, position + 1);
+                    i.putExtra(Cles.TOTAL, adapter.getCount());
 
                     startActivity(i);
                 });
